@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-23T18:27:20+08:00",
-  "weekLabel": "2026-11-16 ~ 2026-11-23",
-  "summary": "本周 GitHub Trending 的 AI 热点集中在 调研 / 知识、编程 Agent、Agent Skills 等方向。代表项目包括 univer、last30days-skill、ffmpeg-skill。自动同步已更新 star 数据，中文解读可继续人工润色。",
+  "updatedAt": "2026-11-30T19:15:00+08:00",
+  "weekLabel": "2026-11-23 ~ 2026-11-30",
+  "summary": "本周 GitHub Trending 的 AI 热点集中在 Agent Skills、编程 Agent、多模态 等方向。代表项目包括 last30days-skill、ffmpeg-skill、stitch-skills。自动同步已更新 star 数据，中文解读可继续人工润色。",
   "themes": [
     {
       "id": "all",
@@ -31,29 +31,10 @@
   "projects": [
     {
       "rank": 1,
-      "repo": "dream-num/univer",
-      "language": "TypeScript",
-      "stars": 31368,
-      "weekStars": 6436,
-      "trending": true,
-      "topic": "research",
-      "summary": "本周 GitHub Trending：univer — Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
-      "features": [
-        "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "调研 / 知识",
-        "univer"
-      ]
-    },
-    {
-      "rank": 2,
       "repo": "mvanhorn/last30days-skill",
       "language": "Python",
-      "stars": 73067,
-      "weekStars": 4731,
+      "stars": 77845,
+      "weekStars": 4898,
       "trending": true,
       "topic": "skills",
       "summary": "本周 GitHub Trending：last30days-skill — AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
@@ -69,11 +50,11 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "repo": "kajisho5/ffmpeg-skill",
       "language": "Python",
-      "stars": 9966,
-      "weekStars": 3748,
+      "stars": 12848,
+      "weekStars": 3016,
       "trending": true,
       "topic": "skills",
       "summary": "本周 GitHub Trending：ffmpeg-skill — Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
@@ -88,11 +69,50 @@
       ]
     },
     {
+      "rank": 3,
+      "repo": "google-labs-code/stitch-skills",
+      "language": "TypeScript",
+      "stars": 14602,
+      "weekStars": 2387,
+      "trending": true,
+      "topic": "skills",
+      "summary": "本周 GitHub Trending：stitch-skills — A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "features": [
+        "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "Agent Skills",
+        "stitch skills",
+        "Agent Skill"
+      ]
+    },
+    {
       "rank": 4,
+      "repo": "n8n-io/nod",
+      "language": "TypeScript",
+      "stars": 5424,
+      "weekStars": 2065,
+      "trending": true,
+      "topic": "multimodal",
+      "summary": "本周 GitHub Trending：nod — Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
+      "features": [
+        "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "多模态",
+        "nod"
+      ]
+    },
+    {
+      "rank": 5,
       "repo": "alibaba/open-code-review",
       "language": "Go",
-      "stars": 55553,
-      "weekStars": 3700,
+      "stars": 57373,
+      "weekStars": 1958,
       "trending": true,
       "topic": "coding",
       "summary": "本周 GitHub Trending：open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
@@ -107,11 +127,11 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 6,
       "repo": "meta/astryx",
       "language": "TypeScript",
-      "stars": 32379,
-      "weekStars": 3626,
+      "stars": 34007,
+      "weekStars": 1803,
       "trending": true,
       "topic": "research",
       "summary": "本周 GitHub Trending：astryx — An open source design system that's fully customizable and agent ready",
@@ -126,30 +146,11 @@
       ]
     },
     {
-      "rank": 6,
-      "repo": "ag-ui-protocol/ag-ui",
-      "language": "TypeScript",
-      "stars": 21284,
-      "weekStars": 3620,
-      "trending": true,
-      "topic": "research",
-      "summary": "本周 GitHub Trending：ag-ui — AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
-      "features": [
-        "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "调研 / 知识",
-        "ag ui"
-      ]
-    },
-    {
       "rank": 7,
       "repo": "GoogleChrome/modern-web-guidance-src",
       "language": "TypeScript",
-      "stars": 10355,
-      "weekStars": 3575,
+      "stars": 11889,
+      "weekStars": 1662,
       "trending": true,
       "topic": "coding",
       "summary": "本周 GitHub Trending：modern-web-guidance-src — Keep your coding agent up to date with the latest web best practices",
@@ -167,7 +168,7 @@
       "rank": 8,
       "repo": "morluto/rea",
       "language": "TypeScript",
-      "stars": 474790,
+      "stars": 484063,
       "weekStars": 0,
       "trending": false,
       "topic": "research",
@@ -186,7 +187,7 @@
       "rank": 9,
       "repo": "mattpocock/skills",
       "language": "Shell",
-      "stars": 330919,
+      "stars": 335983,
       "weekStars": 0,
       "trending": false,
       "topic": "skills",
@@ -206,7 +207,7 @@
       "rank": 10,
       "repo": "obra/superpowers",
       "language": "Shell",
-      "stars": 324536,
+      "stars": 330283,
       "weekStars": 0,
       "trending": false,
       "topic": "skills",
@@ -226,7 +227,7 @@
       "rank": 11,
       "repo": "affaan-m/ECC",
       "language": "JavaScript",
-      "stars": 309231,
+      "stars": 313264,
       "weekStars": 0,
       "trending": false,
       "topic": "skills",
@@ -246,7 +247,7 @@
       "rank": 12,
       "repo": "NousResearch/hermes-agent",
       "language": "Python",
-      "stars": 265546,
+      "stars": 267142,
       "weekStars": 0,
       "trending": false,
       "topic": "memory",
