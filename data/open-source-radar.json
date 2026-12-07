@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-30T19:15:00+08:00",
-  "weekLabel": "2026-11-23 ~ 2026-11-30",
-  "summary": "本周 GitHub Trending 的 AI 热点集中在 Agent Skills、编程 Agent、多模态 等方向。代表项目包括 last30days-skill、ffmpeg-skill、stitch-skills。自动同步已更新 star 数据，中文解读可继续人工润色。",
+  "updatedAt": "2026-12-07T19:08:50+08:00",
+  "weekLabel": "2026-11-30 ~ 2026-12-07",
+  "summary": "本周 GitHub Trending 的 AI 热点集中在 Agent Skills、编程 Agent 等方向。代表项目包括 orca、Claude-BugHunter、awesome-design-md。自动同步已更新 star 数据，中文解读可继续人工润色。",
   "themes": [
     {
       "id": "all",
@@ -31,10 +31,107 @@
   "projects": [
     {
       "rank": 1,
+      "repo": "stablyai/orca",
+      "language": "TypeScript",
+      "stars": 161960,
+      "weekStars": 15240,
+      "trending": true,
+      "topic": "coding",
+      "summary": "本周 GitHub Trending：orca — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "features": [
+        "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "编程 Agent",
+        "orca"
+      ]
+    },
+    {
+      "rank": 2,
+      "repo": "elementalsouls/Claude-BugHunter",
+      "language": "Python",
+      "stars": 36103,
+      "weekStars": 7983,
+      "trending": true,
+      "topic": "skills",
+      "summary": "本周 GitHub Trending：Claude-BugHunter — A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "features": [
+        "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "Agent Skills",
+        "Claude BugHunter",
+        "Agent Skill"
+      ]
+    },
+    {
+      "rank": 3,
+      "repo": "VoltAgent/awesome-design-md",
+      "language": "—",
+      "stars": 136343,
+      "weekStars": 5939,
+      "trending": true,
+      "topic": "coding",
+      "summary": "本周 GitHub Trending：awesome-design-md — A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "features": [
+        "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "编程 Agent",
+        "awesome design md"
+      ]
+    },
+    {
+      "rank": 4,
+      "repo": "obra/superpowers",
+      "language": "Shell",
+      "stars": 334180,
+      "weekStars": 5642,
+      "trending": true,
+      "topic": "skills",
+      "summary": "面向编程 Agent 的技能框架 + 软件开发方法论，把 TDD、评审、发布流程装进 Skill 链。",
+      "features": [
+        "不是单个 Skill，而是一套「Agent 如何像工程师一样干活」的方法论。",
+        "适合团队统一 Claude Code / Cursor 的开发规范。",
+        "体现 Skills 从工具包升级为「可安装的工程流程」。"
+      ],
+      "tags": [
+        "开发方法论",
+        "Skill 链",
+        "工程规范"
+      ]
+    },
+    {
+      "rank": 5,
+      "repo": "cathrynlavery/diagram-design",
+      "language": "HTML",
+      "stars": 80130,
+      "weekStars": 4658,
+      "trending": true,
+      "topic": "coding",
+      "summary": "本周 GitHub Trending：diagram-design — Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "features": [
+        "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "编程 Agent",
+        "diagram design"
+      ]
+    },
+    {
+      "rank": 6,
       "repo": "mvanhorn/last30days-skill",
       "language": "Python",
-      "stars": 77845,
-      "weekStars": 4898,
+      "stars": 81674,
+      "weekStars": 4233,
       "trending": true,
       "topic": "skills",
       "summary": "本周 GitHub Trending：last30days-skill — AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
@@ -50,125 +147,29 @@
       ]
     },
     {
-      "rank": 2,
-      "repo": "kajisho5/ffmpeg-skill",
-      "language": "Python",
-      "stars": 12848,
-      "weekStars": 3016,
-      "trending": true,
-      "topic": "skills",
-      "summary": "本周 GitHub Trending：ffmpeg-skill — Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
-      "features": [
-        "Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "Agent Skills",
-        "ffmpeg skill"
-      ]
-    },
-    {
-      "rank": 3,
-      "repo": "google-labs-code/stitch-skills",
-      "language": "TypeScript",
-      "stars": 14602,
-      "weekStars": 2387,
-      "trending": true,
-      "topic": "skills",
-      "summary": "本周 GitHub Trending：stitch-skills — A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
-      "features": [
-        "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "Agent Skills",
-        "stitch skills",
-        "Agent Skill"
-      ]
-    },
-    {
-      "rank": 4,
-      "repo": "n8n-io/nod",
-      "language": "TypeScript",
-      "stars": 5424,
-      "weekStars": 2065,
-      "trending": true,
-      "topic": "multimodal",
-      "summary": "本周 GitHub Trending：nod — Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
-      "features": [
-        "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "多模态",
-        "nod"
-      ]
-    },
-    {
-      "rank": 5,
-      "repo": "alibaba/open-code-review",
-      "language": "Go",
-      "stars": 57373,
-      "weekStars": 1958,
-      "trending": true,
-      "topic": "coding",
-      "summary": "本周 GitHub Trending：open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
-      "features": [
-        "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "编程 Agent",
-        "open code review"
-      ]
-    },
-    {
-      "rank": 6,
-      "repo": "meta/astryx",
-      "language": "TypeScript",
-      "stars": 34007,
-      "weekStars": 1803,
-      "trending": true,
-      "topic": "research",
-      "summary": "本周 GitHub Trending：astryx — An open source design system that's fully customizable and agent ready",
-      "features": [
-        "An open source design system that's fully customizable and agent ready",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "调研 / 知识",
-        "astryx"
-      ]
-    },
-    {
       "rank": 7,
-      "repo": "GoogleChrome/modern-web-guidance-src",
-      "language": "TypeScript",
-      "stars": 11889,
-      "weekStars": 1662,
+      "repo": "zhouxiaoka/autoclip",
+      "language": "Python",
+      "stars": 22861,
+      "weekStars": 4162,
       "trending": true,
-      "topic": "coding",
-      "summary": "本周 GitHub Trending：modern-web-guidance-src — Keep your coding agent up to date with the latest web best practices",
+      "topic": "skills",
+      "summary": "本周 GitHub Trending：autoclip — AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
       "features": [
-        "Keep your coding agent up to date with the latest web best practices",
+        "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
         "本周入选 GitHub Trending，社区关注度上升。",
         "建议阅读 README 与 License，评估是否适合你的场景。"
       ],
       "tags": [
-        "编程 Agent",
-        "modern web guidance src"
+        "Agent Skills",
+        "autoclip"
       ]
     },
     {
       "rank": 8,
       "repo": "morluto/rea",
       "language": "TypeScript",
-      "stars": 484063,
+      "stars": 491959,
       "weekStars": 0,
       "trending": false,
       "topic": "research",
@@ -187,7 +188,7 @@
       "rank": 9,
       "repo": "mattpocock/skills",
       "language": "Shell",
-      "stars": 335983,
+      "stars": 341640,
       "weekStars": 0,
       "trending": false,
       "topic": "skills",
@@ -205,29 +206,9 @@
     },
     {
       "rank": 10,
-      "repo": "obra/superpowers",
-      "language": "Shell",
-      "stars": 330283,
-      "weekStars": 0,
-      "trending": false,
-      "topic": "skills",
-      "summary": "面向编程 Agent 的技能框架 + 软件开发方法论，把 TDD、评审、发布流程装进 Skill 链。",
-      "features": [
-        "不是单个 Skill，而是一套「Agent 如何像工程师一样干活」的方法论。",
-        "适合团队统一 Claude Code / Cursor 的开发规范。",
-        "体现 Skills 从工具包升级为「可安装的工程流程」。"
-      ],
-      "tags": [
-        "开发方法论",
-        "Skill 链",
-        "工程规范"
-      ]
-    },
-    {
-      "rank": 11,
       "repo": "affaan-m/ECC",
       "language": "JavaScript",
-      "stars": 313264,
+      "stars": 317946,
       "weekStars": 0,
       "trending": false,
       "topic": "skills",
@@ -244,10 +225,10 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "repo": "NousResearch/hermes-agent",
       "language": "Python",
-      "stars": 267142,
+      "stars": 268880,
       "weekStars": 0,
       "trending": false,
       "topic": "memory",
@@ -261,6 +242,25 @@
         "记忆 Agent",
         "持久化",
         "Agent 运行时"
+      ]
+    },
+    {
+      "rank": 12,
+      "repo": "alibaba/open-code-review",
+      "language": "Go",
+      "stars": 58561,
+      "weekStars": 0,
+      "trending": false,
+      "topic": "coding",
+      "summary": "本周 GitHub Trending：open-code-review — Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "features": [
+        "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "编程 Agent",
+        "open code review"
       ]
     }
   ]
