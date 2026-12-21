@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-15T00:59:36+08:00",
-  "weekLabel": "2026-12-08 ~ 2026-12-15",
-  "summary": "本周 GitHub Trending 的 AI 热点集中在 编程 Agent、记忆 / Harness、Agent Skills 等方向。代表项目包括 orca、Strata、hindsight。自动同步已更新 star 数据，中文解读可继续人工润色。",
+  "updatedAt": "2026-12-21T16:33:20+08:00",
+  "weekLabel": "2026-12-14 ~ 2026-12-21",
+  "summary": "本周 GitHub Trending 的 AI 热点集中在 编程 Agent、调研 / 知识、Agent Skills 等方向。代表项目包括 orca、Hentai-Park、Decepticon。自动同步已更新 star 数据，中文解读可继续人工润色。",
   "themes": [
     {
       "id": "all",
@@ -33,8 +33,8 @@
       "rank": 1,
       "repo": "stablyai/orca",
       "language": "TypeScript",
-      "stars": 182429,
-      "weekStars": 19830,
+      "stars": 200458,
+      "weekStars": 19558,
       "trending": true,
       "topic": "coding",
       "summary": "本周 GitHub Trending：orca — Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
@@ -50,107 +50,29 @@
     },
     {
       "rank": 2,
-      "repo": "Niko1221/Strata",
-      "language": "C++",
-      "stars": 63305,
-      "weekStars": 9653,
+      "repo": "twobirdsfly/Hentai-Park",
+      "language": "TypeScript",
+      "stars": 22415,
+      "weekStars": 10070,
       "trending": true,
       "topic": "coding",
-      "summary": "本周 GitHub Trending：Strata — Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "summary": "本周 GitHub Trending：Hentai-Park — 跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
       "features": [
-        "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+        "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
         "本周入选 GitHub Trending，社区关注度上升。",
         "建议阅读 README 与 License，评估是否适合你的场景。"
       ],
       "tags": [
         "编程 Agent",
-        "Strata"
+        "Hentai Park"
       ]
     },
     {
       "rank": 3,
-      "repo": "hindsightai/hindsight",
-      "language": "Python",
-      "stars": 73139,
-      "weekStars": 7709,
-      "trending": true,
-      "topic": "memory",
-      "summary": "本周 GitHub Trending：hindsight — Hindsight: Agent Memory That Learns",
-      "features": [
-        "Hindsight: Agent Memory That Learns",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "记忆 / Harness",
-        "hindsight"
-      ]
-    },
-    {
-      "rank": 4,
-      "repo": "tt-a1i/archify",
-      "language": "JavaScript",
-      "stars": 110154,
-      "weekStars": 5253,
-      "trending": true,
-      "topic": "skills",
-      "summary": "本周 GitHub Trending：archify — Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
-      "features": [
-        "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "Agent Skills",
-        "archify",
-        "Agent Skill"
-      ]
-    },
-    {
-      "rank": 5,
-      "repo": "RinDig/icm-architect",
-      "language": "Python",
-      "stars": 12263,
-      "weekStars": 5251,
-      "trending": true,
-      "topic": "skills",
-      "summary": "本周 GitHub Trending：icm-architect — Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
-      "features": [
-        "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "Agent Skills",
-        "icm architect",
-        "Agent Skill"
-      ]
-    },
-    {
-      "rank": 6,
-      "repo": "langbot-app/LangBot",
-      "language": "Python",
-      "stars": 24712,
-      "weekStars": 4981,
-      "trending": true,
-      "topic": "memory",
-      "summary": "本周 GitHub Trending：LangBot — AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
-      "features": [
-        "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "记忆 / Harness",
-        "LangBot"
-      ]
-    },
-    {
-      "rank": 7,
       "repo": "BitterSecurity/Decepticon",
       "language": "Python",
-      "stars": 13415,
-      "weekStars": 3924,
+      "stars": 21320,
+      "weekStars": 9491,
       "trending": true,
       "topic": "research",
       "summary": "本周 GitHub Trending：Decepticon — Autonomous Hacking Agent for Red Team",
@@ -165,10 +87,87 @@
       ]
     },
     {
+      "rank": 4,
+      "repo": "mattpocock/skills",
+      "language": "Shell",
+      "stars": 354128,
+      "weekStars": 7773,
+      "trending": true,
+      "topic": "skills",
+      "summary": "本周 GitHub Trending：skills — Skills for Real Engineers. Straight from my .agents directory.",
+      "features": [
+        "Skills for Real Engineers. Straight from my .agents directory.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "Agent Skills",
+        "skills",
+        "Agent Skill"
+      ]
+    },
+    {
+      "rank": 5,
+      "repo": "mksglu/context-mode",
+      "language": "JavaScript",
+      "stars": 43440,
+      "weekStars": 4725,
+      "trending": true,
+      "topic": "coding",
+      "summary": "本周 GitHub Trending：context-mode — Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "features": [
+        "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "编程 Agent",
+        "context mode"
+      ]
+    },
+    {
+      "rank": 6,
+      "repo": "shanraisshan/claude-code-best-practice",
+      "language": "HTML",
+      "stars": 74577,
+      "weekStars": 4495,
+      "trending": true,
+      "topic": "coding",
+      "summary": "本周 GitHub Trending：claude-code-best-practice — from vibe coding to agentic engineering - practice makes claude perfect",
+      "features": [
+        "from vibe coding to agentic engineering - practice makes claude perfect",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "编程 Agent",
+        "claude code best practic"
+      ]
+    },
+    {
+      "rank": 7,
+      "repo": "Leonxlnx/cinetic",
+      "language": "TypeScript",
+      "stars": 7590,
+      "weekStars": 4287,
+      "trending": true,
+      "topic": "coding",
+      "summary": "本周 GitHub Trending：cinetic — Cinematic launch films and motion design from code, directed by your coding agent.",
+      "features": [
+        "Cinematic launch films and motion design from code, directed by your coding agent.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "编程 Agent",
+        "cinetic"
+      ]
+    },
+    {
       "rank": 8,
       "repo": "morluto/rea",
       "language": "TypeScript",
-      "stars": 499251,
+      "stars": 506052,
       "weekStars": 0,
       "trending": false,
       "topic": "research",
@@ -185,29 +184,9 @@
     },
     {
       "rank": 9,
-      "repo": "mattpocock/skills",
-      "language": "Shell",
-      "stars": 347022,
-      "weekStars": 0,
-      "trending": false,
-      "topic": "skills",
-      "summary": "本周 GitHub Trending：skills — Skills for Real Engineers. Straight from my .agents directory.",
-      "features": [
-        "Skills for Real Engineers. Straight from my .agents directory.",
-        "本周入选 GitHub Trending，社区关注度上升。",
-        "建议阅读 README 与 License，评估是否适合你的场景。"
-      ],
-      "tags": [
-        "Agent Skills",
-        "skills",
-        "Agent Skill"
-      ]
-    },
-    {
-      "rank": 10,
       "repo": "obra/superpowers",
       "language": "Shell",
-      "stars": 337730,
+      "stars": 341488,
       "weekStars": 0,
       "trending": false,
       "topic": "skills",
@@ -224,10 +203,10 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 10,
       "repo": "affaan-m/ECC",
       "language": "JavaScript",
-      "stars": 322788,
+      "stars": 325911,
       "weekStars": 0,
       "trending": false,
       "topic": "skills",
@@ -244,10 +223,10 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 11,
       "repo": "NousResearch/hermes-agent",
       "language": "Python",
-      "stars": 272122,
+      "stars": 275013,
       "weekStars": 0,
       "trending": false,
       "topic": "memory",
@@ -261,6 +240,26 @@
         "记忆 Agent",
         "持久化",
         "Agent 运行时"
+      ]
+    },
+    {
+      "rank": 12,
+      "repo": "tt-a1i/archify",
+      "language": "JavaScript",
+      "stars": 112837,
+      "weekStars": 0,
+      "trending": false,
+      "topic": "skills",
+      "summary": "本周 GitHub Trending：archify — Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "features": [
+        "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+        "本周入选 GitHub Trending，社区关注度上升。",
+        "建议阅读 README 与 License，评估是否适合你的场景。"
+      ],
+      "tags": [
+        "Agent Skills",
+        "archify",
+        "Agent Skill"
       ]
     }
   ]
