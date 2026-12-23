@@ -1,7 +1,15 @@
 {
-  "updatedAt": "2026-11-23T06:09:53Z",
+  "updatedAt": "2026-12-23T18:44:55Z",
   "source": "https://blog.csdn.net/syk123839070/rss/list",
   "items": [
+    {
+      "title": "让Codex 帮我调优 Maven 编译，打包从 121秒压到 46 秒，三个常见套路全被数据否了",
+      "description": "本地 4221 个源文件的 Java 工程用 Codex 做 IDEA 和 Maven 性能排查，三个常见提速套路全被实测数据否决，靠调整堆内存与合并打包把耗时从 121.55 秒压到 46.71 秒。",
+      "url": "https://blog.csdn.net/syk123839070/article/details/172943630",
+      "date": "2026-12-23",
+      "platform": "CSDN",
+      "tags": []
+    },
     {
       "title": "AI帮我写权限接口，review 时我连抓四个“它自己发明的东西”",
       "description": "它没用，用了旧的 HashMap 版，traceid 只在失败时写，还是小写。追问后它承认，这个字段是这次新写的，老审批单根本没有。它给自己编了个“多套环境共用一张审批表、要按环境隔离”的设定，照着写了写入、查询、回调三处，文档里也写上了。我让它把堆栈打出来，而且不只这一处：这次新增和修改的代码里，吞掉的都要补。新接口的返回值我看完很无语：没有 traceId，多了个 requestId，还有个…",
