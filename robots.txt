@@ -8,5 +8,7 @@ Disallow: /ops/
 
 # Bare detail shell is noindex via meta; ?id= tool URLs stay crawlable.
 # robots.txt cannot express query-string exceptions.
+# Canonical host: tools.songyuankun.top
+# Mirror songyuankun.github.io/dev-tools-nav/ self-canonicalizes to the custom domain.
 
 Sitemap: https://tools.songyuankun.top/sitemap.xml

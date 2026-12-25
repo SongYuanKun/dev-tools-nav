@@ -1811,3 +1811,208 @@
   }
 
 }
+
+/* ============================================================
+   Tool SEO Landing — 工具壳层索引内容（简介 / 步骤 / FAQ / 相关）
+   ============================================================ */
+.tool-seo-landing {
+  width: min(1120px, calc(100% - 32px));
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 0 0;
+}
+
+.tool-seo-hero {
+  margin-bottom: 8px;
+}
+
+.tool-seo-kicker {
+  margin: 0 0 8px;
+  color: rgb(var(--signal));
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tool-seo-hero h1 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-family: "Source Serif 4", "Noto Sans SC", serif;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.tool-seo-lead {
+  max-width: 46rem;
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.tool-seo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 8px;
+}
+
+.tool-seo-actions a {
+  color: rgb(var(--signal));
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tool-seo-actions a:hover {
+  text-decoration: underline;
+}
+
+.tool-seo-landing .tool-workbench {
+  width: 100%;
+  max-width: none;
+  padding-top: 18px;
+  padding-bottom: 36px;
+}
+
+.tool-seo-landing .tool-workbench-title {
+  font-size: 1.05rem;
+}
+
+.tool-seo-section {
+  margin: 8px 0 36px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+.tool-seo-section-label {
+  margin: 0 0 6px;
+  color: rgb(var(--signal));
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tool-seo-section h2 {
+  margin: 0 0 16px;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.tool-seo-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-seo-steps li {
+  display: grid;
+  gap: 8px;
+  min-height: 124px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+
+.tool-seo-steps span {
+  color: rgb(var(--signal));
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tool-seo-steps h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+
+.tool-seo-steps p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.tool-seo-faq details {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tool-seo-faq summary {
+  padding: 16px 0;
+  color: var(--text-primary);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tool-seo-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-seo-faq summary:focus {
+  outline: none;
+}
+
+.tool-seo-faq summary:focus-visible {
+  outline: 2px solid rgb(var(--signal));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tool-seo-faq details p {
+  max-width: 46rem;
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.tool-seo-related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tool-seo-related a {
+  display: grid;
+  gap: 6px;
+  min-height: 110px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.tool-seo-related a:hover {
+  border-color: rgb(var(--signal));
+  transform: translateY(-2px);
+}
+
+.tool-seo-related strong {
+  font-size: 0.98rem;
+}
+
+.tool-seo-related span {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .tool-seo-steps,
+  .tool-seo-related {
+    grid-template-columns: 1fr;
+  }
+}
