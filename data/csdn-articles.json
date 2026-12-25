@@ -1,7 +1,15 @@
 {
-  "updatedAt": "2026-12-23T18:44:55Z",
+  "updatedAt": "2026-12-25T04:55:33Z",
   "source": "https://blog.csdn.net/syk123839070/rss/list",
   "items": [
+    {
+      "title": "刚清完 44 个重复 Skill，当晚又被 Codex 自动导回来了：多 AI 工具混用踩坑记录",
+      "description": "清完 44 个重复 Skill 后，Codex 的外部 Agent 自动导入当晚又把它们导了回来。记录我排查 Codex、Cursor、Trae 等多款 AI 编程工具 Skill 重复回流的根因，以及统一目录、关闭自动导入、加只读检测的收口过程。",
+      "url": "https://blog.csdn.net/syk123839070/article/details/173045020",
+      "date": "2026-12-25",
+      "platform": "CSDN",
+      "tags": []
+    },
     {
       "title": "让Codex 帮我调优 Maven 编译，打包从 121秒压到 46 秒，三个常见套路全被数据否了",
       "description": "本地 4221 个源文件的 Java 工程用 Codex 做 IDEA 和 Maven 性能排查，三个常见提速套路全被实测数据否决，靠调整堆内存与合并打包把耗时从 121.55 秒压到 46.71 秒。",
