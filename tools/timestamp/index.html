@@ -15,8 +15,10 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="任我坤（Koen）" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="description" content="免费在线 Unix 时间戳与日期时间转换工具：支持秒、毫秒、微秒、纳秒自动识别，多时区对照、ISO/RFC/自定义格式、批量转换、时间差计算和常用快捷时间。本地浏览器运行，不上传数据。" />
+  <meta name="description" content="免费在线时间戳转换工具：Unix Timestamp / Epoch 与日期互转，自动识别秒、毫秒、微秒、纳秒，支持多时区、批量转换与时间差。浏览器本地运行，不上传数据。" />
+  <meta name="keywords" content="时间戳转换,Unix时间戳,Epoch,在线时间戳,毫秒时间戳,时区转换,ISO8601" />
   <meta property="og:title" content="在线时间戳转换工具 - Unix Timestamp / Epoch 多时区互转 | Koen的工具箱" />
   <meta property="og:description" content="Unix 秒/毫秒/微秒/纳秒与日期时间互转，支持多时区、批量转换、自定义格式和时间差计算。" />
   <meta property="og:type" content="website" />
@@ -27,10 +29,58 @@
   <meta name="twitter:description" content="Unix 时间戳与日期互转，支持多时区、批量转换和自定义格式。" />
   <meta name="twitter:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <link rel="canonical" href="https://tools.songyuankun.top/tools/timestamp/" />
+  <link rel="me" href="https://github.com/SongYuanKun" />
   <title>在线时间戳转换工具 - Unix Timestamp / Epoch 多时区互转 | Koen的工具箱</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../../css/tools.css?v=__ASSET_VERSION__" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "在线时间戳转换工具",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "inLanguage": "zh-CN",
+    "description": "在浏览器中将 Unix 时间戳与日期时间互转，支持秒、毫秒、微秒、纳秒、多时区对照、批量转换和自定义格式。",
+    "url": "https://tools.songyuankun.top/tools/timestamp/",
+    "author": { "@type": "Person", "name": "任我坤（Koen）", "url": "https://github.com/SongYuanKun" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "时间戳会上传到服务器吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。转换、批量处理与时间差计算都只在当前浏览器中完成，不会上传到服务端。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "如何区分秒级和毫秒级时间戳？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "工具会按数字位数自动识别秒、毫秒、微秒与纳秒。也可以手动指定单位后再转换。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持哪些时区与输出格式？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持常见时区对照，以及 ISO / RFC / 自定义格式输出，适合排查日志与接口字段。"
+        }
+      }
+    ]
+  }
+  </script>
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
@@ -43,34 +93,105 @@
         </a>
         <div class="nav-links">
           <a href="../../index.html" class="nav-link">首页</a>
+          <a href="../" class="nav-link">工具</a>
         </div>
         <button id="themeToggle" class="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
       </div>
     </nav>
   </header>
 
-  <main class="tool-workbench" id="toolWorkbench">
-    <header class="tool-workbench-bar">
-      <div class="tool-workbench-leading">
-        <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
-        <div class="tool-workbench-identity">
-          <h1 id="toolTitle" class="tool-workbench-title">加载中…</h1>
-          <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
-        </div>
-      </div>
-      <div class="tool-workbench-actions">
-        <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
-        <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
-      </div>
+  <main class="tool-seo-landing">
+    <header class="tool-seo-hero">
+      <p class="tool-seo-kicker">本机工具 · 时间</p>
+      <h1>在线时间戳转换工具</h1>
+      <p class="tool-seo-lead">
+        把 Unix Timestamp / Epoch 与可读日期互相转换。自动识别秒、毫秒、微秒、纳秒，支持多时区对照、批量转换、时间差与常用快捷时间。所有计算都在浏览器本地完成，适合排查日志、接口字段与数据库时间列。
+      </p>
+      <p class="tool-seo-actions">
+        <a href="#toolWorkbench">立即使用工具</a>
+        <a href="../">返回工具中心</a>
+        <a href="../../index.html">回到首页</a>
+      </p>
     </header>
-    <p id="toolDesc" class="tool-workbench-desc"></p>
-    <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
-    <div class="tool-workbench-stage">
-      <iframe id="toolFrame" class="tool-workbench-frame" title="在线工具"></iframe>
-    </div>
-    <footer class="tool-workbench-foot">
-      <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
-    </footer>
+
+    <section class="tool-workbench" id="toolWorkbench" aria-label="时间戳转换工作台">
+      <header class="tool-workbench-bar">
+        <div class="tool-workbench-leading">
+          <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
+          <div class="tool-workbench-identity">
+            <p id="toolTitle" class="tool-workbench-title">时间戳转换</p>
+            <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
+          </div>
+        </div>
+        <div class="tool-workbench-actions">
+          <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
+          <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
+        </div>
+      </header>
+      <p id="toolDesc" class="tool-workbench-desc">Unix 时间戳与日期互转，本地处理。</p>
+      <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div class="tool-workbench-stage">
+        <iframe id="toolFrame" class="tool-workbench-frame" title="时间戳转换工具"></iframe>
+      </div>
+      <footer class="tool-workbench-foot">
+        <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
+      </footer>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="timestamp-guide-title">
+      <p class="tool-seo-section-label">使用步骤</p>
+      <h2 id="timestamp-guide-title">怎么用这个时间戳转换器</h2>
+      <ol class="tool-seo-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>粘贴时间戳或日期</h3>
+            <p>输入 10/13 位等常见时间戳，或直接填写年月日时分秒。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>确认单位与时区</h3>
+            <p>必要时指定秒/毫秒等单位，并对照本地、UTC 或其他时区结果。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>复制结果或批量处理</h3>
+            <p>一键复制 ISO/自定义格式，也可粘贴多行做批量转换与时间差计算。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tool-seo-section tool-seo-faq" aria-labelledby="timestamp-faq-title">
+      <p class="tool-seo-section-label">FAQ</p>
+      <h2 id="timestamp-faq-title">常见问题</h2>
+      <details open>
+        <summary>时间戳会上传到服务器吗？</summary>
+        <p>不会。转换、批量处理与时间差计算都只在当前浏览器中完成。</p>
+      </details>
+      <details>
+        <summary>如何区分秒级和毫秒级时间戳？</summary>
+        <p>工具会按数字位数自动识别；也可以手动指定单位后再转换。</p>
+      </details>
+      <details>
+        <summary>适合哪些日常场景？</summary>
+        <p>排查后端日志、核对 JWT/接口过期时间、把数据库 epoch 字段还原成可读时间。</p>
+      </details>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="timestamp-related-title">
+      <p class="tool-seo-section-label">相关工具</p>
+      <h2 id="timestamp-related-title">接下来可能用到</h2>
+      <div class="tool-seo-related">
+        <a href="../cron/"><strong>Cron 生成器</strong><span>写定时任务表达式并预览下次执行时间</span></a>
+        <a href="../jwt/"><strong>JWT 解码</strong><span>查看 Token 里的 iat / exp 等时间声明</span></a>
+        <a href="../json/"><strong>JSON 工作台</strong><span>格式化接口返回里的时间字段</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -82,10 +203,11 @@
       <div class="footer-links">
         <a href="../../index.html">首页</a>
         <span class="footer-divider">|</span>
+        <a href="https://koen.songyuankun.top" target="_blank" rel="noopener noreferrer">个人页</a>
         <span class="footer-divider">|</span>
         <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="footer-copyright">Made with code by Koen · 数据来源于公开信息整理</p>
+      <p class="footer-copyright">Made with code by Koen · 数据仅在本地处理</p>
     </div>
   </footer>
 
@@ -96,4 +218,3 @@
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
-

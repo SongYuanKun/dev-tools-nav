@@ -15,10 +15,12 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="任我坤（Koen）" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="description" content="免费在线正则表达式测试工具。实时高亮匹配结果，显示捕获组，支持 g/i/m/s 标志，内置常用模板与代码生成，数据仅在浏览器本地处理。" />
+  <meta name="description" content="免费在线正则表达式测试工具：实时高亮匹配、显示捕获组，支持 g/i/m/s 标志、常用模板与代码片段。浏览器本地运行，不上传数据。" />
+  <meta name="keywords" content="正则测试,正则表达式,在线正则,Regex,捕获组,正则替换" />
   <meta property="og:title" content="在线正则表达式测试工具 - 实时匹配高亮 | Koen的工具箱" />
-  <meta property="og:description" content="在浏览器中实时测试正则表达式，高亮显示匹配结果与捕获组，支持代码生成。" />
+  <meta property="og:description" content="在浏览器中实时测试正则表达式，高亮匹配结果与捕获组，支持代码生成。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.songyuankun.top/tools/regex/" />
   <meta property="og:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
@@ -27,10 +29,58 @@
   <meta name="twitter:description" content="实时测试正则表达式，高亮匹配结果与捕获组。" />
   <meta name="twitter:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <link rel="canonical" href="https://tools.songyuankun.top/tools/regex/" />
+  <link rel="me" href="https://github.com/SongYuanKun" />
   <title>在线正则表达式测试工具 - 实时匹配高亮 | Koen的工具箱</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../../css/tools.css?v=__ASSET_VERSION__" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "在线正则表达式测试工具",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "inLanguage": "zh-CN",
+    "description": "在浏览器中实时测试正则表达式，高亮匹配结果与捕获组，支持常用模板与代码片段。",
+    "url": "https://tools.songyuankun.top/tools/regex/",
+    "author": { "@type": "Person", "name": "任我坤（Koen）", "url": "https://github.com/SongYuanKun" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "正则测试会上传我的文本吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。模式、测试文本与替换预览都只在当前浏览器中处理。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持哪些正则标志？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持 JavaScript 常见标志，例如 g、i、m、s，可按匹配需求组合使用。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "能看到捕获组吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。匹配结果会展示捕获组，便于核对命名组与替换引用。"
+        }
+      }
+    ]
+  }
+  </script>
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
@@ -43,34 +93,105 @@
         </a>
         <div class="nav-links">
           <a href="../../index.html" class="nav-link">首页</a>
+          <a href="../" class="nav-link">工具</a>
         </div>
         <button id="themeToggle" class="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
       </div>
     </nav>
   </header>
 
-  <main class="tool-workbench" id="toolWorkbench">
-    <header class="tool-workbench-bar">
-      <div class="tool-workbench-leading">
-        <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
-        <div class="tool-workbench-identity">
-          <h1 id="toolTitle" class="tool-workbench-title">加载中…</h1>
-          <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
-        </div>
-      </div>
-      <div class="tool-workbench-actions">
-        <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
-        <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
-      </div>
+  <main class="tool-seo-landing">
+    <header class="tool-seo-hero">
+      <p class="tool-seo-kicker">本机工具 · 文本</p>
+      <h1>在线正则表达式测试工具</h1>
+      <p class="tool-seo-lead">
+        边写边测正则：实时高亮匹配、查看捕获组，支持 g/i/m/s 等标志、常用模板与代码片段。适合校验邮箱/手机号模式、调试日志清洗规则，所有文本都留在本机浏览器。
+      </p>
+      <p class="tool-seo-actions">
+        <a href="#toolWorkbench">立即使用工具</a>
+        <a href="../diff/">文本 Diff</a>
+        <a href="../../index.html">回到首页</a>
+      </p>
     </header>
-    <p id="toolDesc" class="tool-workbench-desc"></p>
-    <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
-    <div class="tool-workbench-stage">
-      <iframe id="toolFrame" class="tool-workbench-frame" title="在线工具"></iframe>
-    </div>
-    <footer class="tool-workbench-foot">
-      <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
-    </footer>
+
+    <section class="tool-workbench" id="toolWorkbench" aria-label="正则测试工作台">
+      <header class="tool-workbench-bar">
+        <div class="tool-workbench-leading">
+          <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
+          <div class="tool-workbench-identity">
+            <p id="toolTitle" class="tool-workbench-title">正则表达式测试</p>
+            <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
+          </div>
+        </div>
+        <div class="tool-workbench-actions">
+          <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
+          <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
+        </div>
+      </header>
+      <p id="toolDesc" class="tool-workbench-desc">实时匹配高亮与捕获组，本地处理。</p>
+      <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div class="tool-workbench-stage">
+        <iframe id="toolFrame" class="tool-workbench-frame" title="正则表达式测试工具"></iframe>
+      </div>
+      <footer class="tool-workbench-foot">
+        <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
+      </footer>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="regex-guide-title">
+      <p class="tool-seo-section-label">使用步骤</p>
+      <h2 id="regex-guide-title">怎么用这个正则测试器</h2>
+      <ol class="tool-seo-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>输入模式与测试文本</h3>
+            <p>左侧写正则，右侧粘贴要匹配的样例文本或日志片段。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>勾选标志并观察高亮</h3>
+            <p>按需开启 g/i/m/s，查看匹配位置、捕获组与替换预览。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>复用模板或复制代码</h3>
+            <p>从常用模板起步，再把稳定模式复制到项目代码里。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tool-seo-section tool-seo-faq" aria-labelledby="regex-faq-title">
+      <p class="tool-seo-section-label">FAQ</p>
+      <h2 id="regex-faq-title">常见问题</h2>
+      <details open>
+        <summary>正则测试会上传我的文本吗？</summary>
+        <p>不会。模式、测试文本与替换预览都只在当前浏览器中处理。</p>
+      </details>
+      <details>
+        <summary>支持哪些正则标志？</summary>
+        <p>支持 JavaScript 常见标志，例如 <code>g</code>、<code>i</code>、<code>m</code>、<code>s</code>。</p>
+      </details>
+      <details>
+        <summary>能看到捕获组吗？</summary>
+        <p>可以。匹配结果会展示捕获组，便于核对命名组与替换引用。</p>
+      </details>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="regex-related-title">
+      <p class="tool-seo-section-label">相关工具</p>
+      <h2 id="regex-related-title">接下来可能用到</h2>
+      <div class="tool-seo-related">
+        <a href="../diff/"><strong>文本 Diff</strong><span>对比替换前后两段文本差异</span></a>
+        <a href="../json/"><strong>JSON 工作台</strong><span>清洗或抽取 JSON 字符串字段</span></a>
+        <a href="../sql-formatter/"><strong>SQL 格式化</strong><span>整理含复杂条件的 SQL 语句</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -82,10 +203,11 @@
       <div class="footer-links">
         <a href="../../index.html">首页</a>
         <span class="footer-divider">|</span>
+        <a href="https://koen.songyuankun.top" target="_blank" rel="noopener noreferrer">个人页</a>
         <span class="footer-divider">|</span>
         <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="footer-copyright">Made with code by Koen · 数据来源于公开信息整理</p>
+      <p class="footer-copyright">Made with code by Koen · 数据仅在本地处理</p>
     </div>
   </footer>
 
@@ -96,4 +218,3 @@
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
-

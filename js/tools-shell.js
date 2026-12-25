@@ -70,7 +70,11 @@
       ? legacyUrl
       : (basePath + "/" + legacyUrl).replace(/\/+/g, "/");
 
-    document.title = name + " · 在线工具";
+    // 保留壳层 HTML 中的静态 SEO <title>；仅在仍是通用占位标题时回退。
+    var currentTitle = (document.title || "").trim();
+    if (!currentTitle || currentTitle === "在线工具 · Koen的工具箱" || currentTitle === "在线工具") {
+      document.title = name + " · 在线工具";
+    }
     titleEl.innerHTML = '<span class="tools-card-icon" aria-hidden="true">' + escapeHtml(icon) + '</span><span>' + escapeHtml(name) + '</span>';
     descEl.textContent = desc;
     tagsEl.innerHTML = (Array.isArray(tool.tags) ? tool.tags : []).map(function (t) {
