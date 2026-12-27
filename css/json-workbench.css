@@ -10,6 +10,7 @@
   --jw-text: rgb(var(--ink));
   --jw-muted: rgb(var(--muted));
   --jw-accent: rgb(var(--signal));
+  --jw-accent-fill: rgb(var(--signal-ink));
   --jw-focus: rgb(var(--signal));
   --jw-accent-strong: var(--color-primary-hover);
   --jw-accent-soft: rgb(var(--signal) / 0.14);
@@ -193,10 +194,10 @@ body.json-page .json-site-footer a {
   transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 .json-button:hover { border-color: var(--jw-border-strong); background: var(--jw-surface-3); transform: translateY(-1px); }
-.json-button-primary { border-color: transparent; background: var(--jw-accent); color: #fff; font-weight: 700; }
-.json-button-primary:hover { background: var(--jw-accent-strong); }
+.json-button-primary { border-color: transparent; background: var(--jw-accent-fill); color: #fff; font-weight: 700; }
+.json-button-primary:hover { background: var(--color-primary-fill-hover); }
 .json-button-danger { color: var(--jw-danger); }
-.json-button kbd { padding: 2px 5px; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; background: rgba(0,0,0,.14); font: 0.68rem ui-monospace, monospace; }
+.json-button kbd { padding: 2px 5px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; background: rgba(0,0,0,.35); color: #fff; font: 0.68rem ui-monospace, monospace; }
 .json-file-button { position: relative; }
 .json-file-button:focus-within { outline: 3px solid var(--jw-focus); outline-offset: 3px; }
 .json-visually-hidden {
