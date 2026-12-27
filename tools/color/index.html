@@ -15,22 +15,80 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="任我坤（Koen）" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="description" content="免费在线颜色转换工具，支持 HEX、RGB、HSL、HWB 互转，WCAG 对比度检测与 CSS 变量生成，浏览器本地运行。" />
+  <meta name="description" content="免费在线颜色转换：HEX、RGB、HSL、HWB 实时互转，WCAG 对比度检测与 CSS 变量复制，浏览器本地运行。" />
+  <meta name="keywords" content="颜色转换,HEX,RGB,HSL,HWB,WCAG对比度,CSS变量" />
   <meta property="og:title" content="在线颜色转换工具 - HEX / RGB / HSL | Koen的工具箱" />
-  <meta property="og:description" content="HEX、RGB、HSL、HWB 互转，WCAG 对比度检测与 CSS 变量复制。" />
+  <meta property="og:description" content="HEX / RGB / HSL / HWB 互转，WCAG 对比度检测，本地处理。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.songyuankun.top/tools/color/" />
   <meta property="og:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="在线颜色转换工具 | Koen的工具箱" />
-  <meta name="twitter:description" content="颜色格式互转与对比度检测。" />
+  <meta name="twitter:description" content="色彩互转与 WCAG 对比度，本地运行。" />
   <meta name="twitter:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <link rel="canonical" href="https://tools.songyuankun.top/tools/color/" />
+  <link rel="me" href="https://github.com/SongYuanKun" />
   <title>在线颜色转换工具 - HEX / RGB / HSL | Koen的工具箱</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../../css/tools.css?v=__ASSET_VERSION__" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "在线颜色转换工具",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "inLanguage": "zh-CN",
+    "description": "在浏览器中完成 HEX、RGB、HSL、HWB 互转，检测 WCAG 对比度并复制 CSS 变量。",
+    "url": "https://tools.songyuankun.top/tools/color/",
+    "author": { "@type": "Person", "name": "任我坤（Koen）", "url": "https://github.com/SongYuanKun" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "颜色值会上传吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。互转与对比度计算都在当前浏览器完成。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持哪些色彩表示？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持 HEX、RGB、HSL 与 HWB（CSS Color 中的色调-白-黑模型）互转。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "对比度依据什么标准？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "使用 WCAG 相对亮度公式计算对比度，帮助判断文本可读性。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "能生成完整设计系统吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "本工具专注单色互转与对比度；色板体系请在设计工具中扩展。"
+        }
+      }
+    ]
+  }
+  </script>
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
@@ -43,34 +101,118 @@
         </a>
         <div class="nav-links">
           <a href="../../index.html" class="nav-link">首页</a>
+          <a href="../" class="nav-link">工具</a>
         </div>
         <button id="themeToggle" class="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
       </div>
     </nav>
   </header>
 
-  <main class="tool-workbench" id="toolWorkbench">
-    <header class="tool-workbench-bar">
-      <div class="tool-workbench-leading">
-        <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
-        <div class="tool-workbench-identity">
-          <h1 id="toolTitle" class="tool-workbench-title">加载中…</h1>
-          <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
-        </div>
-      </div>
-      <div class="tool-workbench-actions">
-        <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
-        <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
-      </div>
+  <main class="tool-seo-landing">
+    <header class="tool-seo-hero">
+      <p class="tool-seo-kicker">本机工具 · 设计</p>
+      <h1>在线颜色转换工具</h1>
+      <p class="tool-seo-lead">
+        在 HEX、RGB、HSL、HWB 之间实时互转并预览色块。填写前景色与背景色即可检测 WCAG 对比度是否达标，还可复制常用 CSS 自定义属性。适合校对设计稿与前端主题变量，全部在本机完成。
+      </p>
+      <p class="tool-seo-actions">
+        <a href="#toolWorkbench">立即使用工具</a>
+        <a href="../">返回工具中心</a>
+        <a href="../../index.html">回到首页</a>
+      </p>
     </header>
-    <p id="toolDesc" class="tool-workbench-desc"></p>
-    <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
-    <div class="tool-workbench-stage">
-      <iframe id="toolFrame" class="tool-workbench-frame" title="在线工具"></iframe>
-    </div>
-    <footer class="tool-workbench-foot">
-      <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
-    </footer>
+
+    <section class="tool-workbench" id="toolWorkbench" aria-label="在线颜色转换工具工作台">
+      <header class="tool-workbench-bar">
+        <div class="tool-workbench-leading">
+          <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
+          <div class="tool-workbench-identity">
+            <p id="toolTitle" class="tool-workbench-title">颜色转换</p>
+            <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
+          </div>
+        </div>
+        <div class="tool-workbench-actions">
+          <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
+          <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
+        </div>
+      </header>
+      <p id="toolDesc" class="tool-workbench-desc">色彩互转与对比度检测，本地处理。</p>
+      <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div class="tool-workbench-stage">
+        <iframe id="toolFrame" class="tool-workbench-frame" title="在线颜色转换工具"></iframe>
+      </div>
+      <footer class="tool-workbench-foot">
+        <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
+      </footer>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="color-guide-title">
+      <p class="tool-seo-section-label">使用步骤</p>
+      <h2 id="color-guide-title">怎么用这个工具</h2>
+      <ol class="tool-seo-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>输入任一格式</h3>
+            <p>改 HEX、RGB、HSL 或 HWB 之一，其余格式会同步更新。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>检测对比度</h3>
+            <p>设置前景 / 背景色，查看 WCAG 对比度结果。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>复制 CSS</h3>
+            <p>把需要的颜色值或 CSS 变量复制到样式表。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tool-seo-section tool-seo-faq" aria-labelledby="color-faq-title">
+      <p class="tool-seo-section-label">FAQ</p>
+      <h2 id="color-faq-title">常见问题</h2>
+      <details open>
+        <summary>颜色值会上传吗？</summary>
+        <p>不会。互转与对比度计算都在当前浏览器完成。</p>
+      </details>
+      <details>
+        <summary>支持哪些色彩表示？</summary>
+        <p>支持 HEX、RGB、HSL 与 HWB（CSS Color 中的色调-白-黑模型）互转。</p>
+      </details>
+      <details>
+        <summary>对比度依据什么标准？</summary>
+        <p>使用 WCAG 相对亮度公式计算对比度，帮助判断文本可读性。</p>
+      </details>
+      <details>
+        <summary>能生成完整设计系统吗？</summary>
+        <p>本工具专注单色互转与对比度；色板体系请在设计工具中扩展。</p>
+      </details>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="color-related-title">
+      <p class="tool-seo-section-label">相关工具</p>
+      <h2 id="color-related-title">接下来可能用到</h2>
+      <div class="tool-seo-related">
+        <a href="../qrcode/"><strong>二维码生成器</strong><span>生成链接二维码做落地页测试</span></a>
+        <a href="../hash/"><strong>哈希生成器</strong><span>为资源生成校验摘要</span></a>
+        <a href="../diff/"><strong>文本 Diff</strong><span>对比主题 CSS 变更</span></a>
+      </div>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="color-blog-title">
+      <p class="tool-seo-section-label">相关文章 / 作者博客</p>
+      <h2 id="color-blog-title">作者博客</h2>
+      <div class="tool-seo-related tool-seo-blog">
+        <a href="https://juejin.cn/user/1767670425871703" target="_blank" rel="noopener noreferrer"><strong>掘金</strong><span>作者在掘金的公开主页与技术文章</span></a>
+        <a href="https://blog.csdn.net/syk123839070" target="_blank" rel="noopener noreferrer"><strong>CSDN 博客</strong><span>作者在 CSDN 的公开主页与原创文章</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -82,10 +224,11 @@
       <div class="footer-links">
         <a href="../../index.html">首页</a>
         <span class="footer-divider">|</span>
+        <a href="https://koen.songyuankun.top" target="_blank" rel="noopener noreferrer">个人页</a>
         <span class="footer-divider">|</span>
         <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="footer-copyright">Made with code by Koen · 数据来源于公开信息整理</p>
+      <p class="footer-copyright">Made with code by Koen · 数据仅在本地处理</p>
     </div>
   </footer>
 
@@ -96,4 +239,3 @@
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
-

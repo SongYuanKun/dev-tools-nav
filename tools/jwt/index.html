@@ -15,10 +15,12 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="任我坤（Koen）" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="description" content="免费在线 JWT 解码器：解析 Header/Payload、安全检查、HS256 HMAC 验签与 Token 生成。数据仅在浏览器本地处理。" />
+  <meta name="description" content="免费在线 JWT 解码器：解析 Header/Payload、安全检查、HS256/384/512 HMAC 与 RS256 验签、Token 生成。数据仅在浏览器本地处理。" />
+  <meta name="keywords" content="JWT解码,JWT验签,JSON Web Token,HS256,RS256,在线JWT" />
   <meta property="og:title" content="在线 JWT 解码器 - JSON Web Token 解析工具 | Koen的工具箱" />
-  <meta property="og:description" content="浏览器本地解析 JWT，支持安全检查、HMAC 验签与 Token 生成，不上传服务器。" />
+  <meta property="og:description" content="浏览器本地解析 JWT，支持安全检查、HMAC/RS256 验签与 Token 生成，不上传服务器。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.songyuankun.top/tools/jwt/" />
   <meta property="og:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
@@ -27,10 +29,66 @@
   <meta name="twitter:description" content="浏览器本地解析 JWT，支持验签与生成。" />
   <meta name="twitter:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <link rel="canonical" href="https://tools.songyuankun.top/tools/jwt/" />
+  <link rel="me" href="https://github.com/SongYuanKun" />
   <title>在线 JWT 解码器 - JSON Web Token 解析工具 | Koen的工具箱</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../../css/tools.css?v=__ASSET_VERSION__" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "在线 JWT 解码器",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "inLanguage": "zh-CN",
+    "description": "在浏览器中解码 JWT、查看标准声明中文说明、执行安全检查，并用 HS256/384/512 或 RS256（PEM/JWKS）验签；也可本地生成 HMAC Token。",
+    "url": "https://tools.songyuankun.top/tools/jwt/",
+    "author": { "@type": "Person", "name": "任我坤（Koen）", "url": "https://github.com/SongYuanKun" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Token 或密钥会上传到服务器吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。解码、安全检查、HMAC/RS256 验签与生成都在当前浏览器完成；JWKS 由浏览器直连目标站拉取，本站不代拉密钥。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持哪些验签算法？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HMAC 支持 HS256 / HS384 / HS512；非对称验签当前支持 RS256（粘贴 PEM 公钥，或填写可被浏览器 CORS 访问的 JWKS URL）。生成器仅支持 HS*。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "安全检查会看哪些问题？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "会提示缺少 alg、alg=none、签名缺失、过期/未生效时间声明，以及 HMAC 与 PEM 混用等容易踩坑的配置。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么 JWKS 拉取失败？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "常见原因是目标 JWKS 站点未允许浏览器跨域。可改用粘贴 PEM 公钥，或让 JWKS 站点开放 CORS。"
+        }
+      }
+    ]
+  }
+  </script>
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
@@ -43,34 +101,118 @@
         </a>
         <div class="nav-links">
           <a href="../../index.html" class="nav-link">首页</a>
+          <a href="../" class="nav-link">工具</a>
         </div>
         <button id="themeToggle" class="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
       </div>
     </nav>
   </header>
 
-  <main class="tool-workbench" id="toolWorkbench">
-    <header class="tool-workbench-bar">
-      <div class="tool-workbench-leading">
-        <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
-        <div class="tool-workbench-identity">
-          <h1 id="toolTitle" class="tool-workbench-title">加载中…</h1>
-          <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
-        </div>
-      </div>
-      <div class="tool-workbench-actions">
-        <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
-        <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
-      </div>
+  <main class="tool-seo-landing">
+    <header class="tool-seo-hero">
+      <p class="tool-seo-kicker">本机工具 · 安全</p>
+      <h1>在线 JWT 解码器</h1>
+      <p class="tool-seo-lead">
+        粘贴 JSON Web Token，立即拆分 Header / Payload，查看标准声明的中文说明，并运行 alg=none、过期时间等安全检查。支持 HS256/384/512 HMAC 与 RS256（粘贴 PEM 或浏览器直连 JWKS）验签，也可在本地用共享密钥生成 Token。密钥与 Token 都留在当前浏览器。
+      </p>
+      <p class="tool-seo-actions">
+        <a href="#toolWorkbench">立即使用工具</a>
+        <a href="../">返回工具中心</a>
+        <a href="../../index.html">回到首页</a>
+      </p>
     </header>
-    <p id="toolDesc" class="tool-workbench-desc"></p>
-    <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
-    <div class="tool-workbench-stage">
-      <iframe id="toolFrame" class="tool-workbench-frame" title="在线工具"></iframe>
-    </div>
-    <footer class="tool-workbench-foot">
-      <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
-    </footer>
+
+    <section class="tool-workbench" id="toolWorkbench" aria-label="在线 JWT 解码器工作台">
+      <header class="tool-workbench-bar">
+        <div class="tool-workbench-leading">
+          <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
+          <div class="tool-workbench-identity">
+            <p id="toolTitle" class="tool-workbench-title">JWT 解码器</p>
+            <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
+          </div>
+        </div>
+        <div class="tool-workbench-actions">
+          <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
+          <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
+        </div>
+      </header>
+      <p id="toolDesc" class="tool-workbench-desc">解码、验签与生成，本地处理。</p>
+      <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div class="tool-workbench-stage">
+        <iframe id="toolFrame" class="tool-workbench-frame" title="在线 JWT 解码器"></iframe>
+      </div>
+      <footer class="tool-workbench-foot">
+        <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
+      </footer>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="jwt-guide-title">
+      <p class="tool-seo-section-label">使用步骤</p>
+      <h2 id="jwt-guide-title">怎么用这个工具</h2>
+      <ol class="tool-seo-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>粘贴 Token</h3>
+            <p>支持带 Bearer 前缀；工具会自动去掉前缀再解析三段结构。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>阅读声明与安全提示</h3>
+            <p>查看 Header/Payload JSON，并留意过期、alg=none 等检查项。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>验签或生成</h3>
+            <p>用 HMAC 密钥或 RS256 公钥/JWKS 验签；或在「生成」页用 HS* 算法签发新 Token。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tool-seo-section tool-seo-faq" aria-labelledby="jwt-faq-title">
+      <p class="tool-seo-section-label">FAQ</p>
+      <h2 id="jwt-faq-title">常见问题</h2>
+      <details open>
+        <summary>Token 或密钥会上传到服务器吗？</summary>
+        <p>不会。解码、安全检查、HMAC/RS256 验签与生成都在当前浏览器完成；JWKS 由浏览器直连目标站拉取，本站不代拉密钥。</p>
+      </details>
+      <details>
+        <summary>支持哪些验签算法？</summary>
+        <p>HMAC 支持 HS256 / HS384 / HS512；非对称验签当前支持 RS256（粘贴 PEM 公钥，或填写可被浏览器 CORS 访问的 JWKS URL）。生成器仅支持 HS*。</p>
+      </details>
+      <details>
+        <summary>安全检查会看哪些问题？</summary>
+        <p>会提示缺少 alg、alg=none、签名缺失、过期/未生效时间声明，以及 HMAC 与 PEM 混用等容易踩坑的配置。</p>
+      </details>
+      <details>
+        <summary>为什么 JWKS 拉取失败？</summary>
+        <p>常见原因是目标 JWKS 站点未允许浏览器跨域。可改用粘贴 PEM 公钥，或让 JWKS 站点开放 CORS。</p>
+      </details>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="jwt-related-title">
+      <p class="tool-seo-section-label">相关工具</p>
+      <h2 id="jwt-related-title">接下来可能用到</h2>
+      <div class="tool-seo-related">
+        <a href="../json/"><strong>JSON 工作台</strong><span>编辑或美化 Payload JSON</span></a>
+        <a href="../timestamp/"><strong>时间戳转换</strong><span>核对 iat / exp 等 Unix 时间</span></a>
+        <a href="../base64/"><strong>Base64 编解码</strong><span>JWT 各段本身是 Base64URL</span></a>
+      </div>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="jwt-blog-title">
+      <p class="tool-seo-section-label">相关文章 / 作者博客</p>
+      <h2 id="jwt-blog-title">作者博客</h2>
+      <div class="tool-seo-related tool-seo-blog">
+        <a href="https://juejin.cn/user/1767670425871703" target="_blank" rel="noopener noreferrer"><strong>掘金</strong><span>作者在掘金的公开主页与技术文章</span></a>
+        <a href="https://blog.csdn.net/syk123839070" target="_blank" rel="noopener noreferrer"><strong>CSDN 博客</strong><span>作者在 CSDN 的公开主页与原创文章</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -82,10 +224,11 @@
       <div class="footer-links">
         <a href="../../index.html">首页</a>
         <span class="footer-divider">|</span>
+        <a href="https://koen.songyuankun.top" target="_blank" rel="noopener noreferrer">个人页</a>
         <span class="footer-divider">|</span>
         <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="footer-copyright">Made with code by Koen · 数据来源于公开信息整理</p>
+      <p class="footer-copyright">Made with code by Koen · 数据仅在本地处理</p>
     </div>
   </footer>
 
@@ -96,4 +239,3 @@
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
-

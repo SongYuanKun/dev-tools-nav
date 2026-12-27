@@ -15,22 +15,80 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="任我坤（Koen）" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="description" content="免费在线文本 Diff 对比工具，逐行高亮增删改，导出 Unified Diff 格式，浏览器本地运行。" />
+  <meta name="description" content="免费在线文本 Diff：左右对照行级差异，增删高亮与统计，并导出 Unified Diff，浏览器本地处理。" />
+  <meta name="keywords" content="文本对比,Diff,Unified Diff,在线对比,行级差异" />
   <meta property="og:title" content="在线文本 Diff 对比工具 | Koen的工具箱" />
-  <meta property="og:description" content="逐行对比两段文本，高亮增删行并导出 Unified Diff。" />
+  <meta property="og:description" content="左右文本行级对比，增删高亮，导出 Unified Diff，本地处理。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.songyuankun.top/tools/diff/" />
   <meta property="og:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="在线文本 Diff 对比工具 | Koen的工具箱" />
-  <meta name="twitter:description" content="逐行文本差异对比与 Unified Diff 导出。" />
+  <meta name="twitter:title" content="在线文本 Diff | Koen的工具箱" />
+  <meta name="twitter:description" content="行级文本对比与 Unified Diff，本地运行。" />
   <meta name="twitter:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <link rel="canonical" href="https://tools.songyuankun.top/tools/diff/" />
+  <link rel="me" href="https://github.com/SongYuanKun" />
   <title>在线文本 Diff 对比工具 | Koen的工具箱</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../../css/tools.css?v=__ASSET_VERSION__" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "在线文本 Diff 对比工具",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "inLanguage": "zh-CN",
+    "description": "在浏览器中对两段文本做行级对比，高亮新增与删除，并导出 Unified Diff。",
+    "url": "https://tools.songyuankun.top/tools/diff/",
+    "author": { "@type": "Person", "name": "任我坤（Koen）", "url": "https://github.com/SongYuanKun" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "文本会上传吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。对比与导出都在当前浏览器完成。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "是字符级还是行级 Diff？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "当前实现按行对比并高亮增删行，同时输出 Unified Diff。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "能对比 JSON 结构吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以把 JSON 当文本对比；若需要结构感知的 JSON Diff，请使用 JSON 工作台的「对比」模式。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "导出的 Unified Diff 怎么用？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "是常见 --- / +++ / @@ 形式的补丁文本，便于粘贴到代码评审或工单里说明变更。"
+        }
+      }
+    ]
+  }
+  </script>
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
@@ -43,34 +101,118 @@
         </a>
         <div class="nav-links">
           <a href="../../index.html" class="nav-link">首页</a>
+          <a href="../" class="nav-link">工具</a>
         </div>
         <button id="themeToggle" class="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
       </div>
     </nav>
   </header>
 
-  <main class="tool-workbench" id="toolWorkbench">
-    <header class="tool-workbench-bar">
-      <div class="tool-workbench-leading">
-        <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
-        <div class="tool-workbench-identity">
-          <h1 id="toolTitle" class="tool-workbench-title">加载中…</h1>
-          <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
-        </div>
-      </div>
-      <div class="tool-workbench-actions">
-        <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
-        <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
-      </div>
+  <main class="tool-seo-landing">
+    <header class="tool-seo-hero">
+      <p class="tool-seo-kicker">本机工具 · 对比</p>
+      <h1>在线文本 Diff 对比工具</h1>
+      <p class="tool-seo-lead">
+        把旧版与新版文本分别贴到左右两侧，立即看到行级新增、删除与不变内容，并统计变更行数。同时生成 Unified Diff，方便贴进评审或工单。适合对比配置、日志片段与代码草稿，数据不出浏览器。
+      </p>
+      <p class="tool-seo-actions">
+        <a href="#toolWorkbench">立即使用工具</a>
+        <a href="../">返回工具中心</a>
+        <a href="../../index.html">回到首页</a>
+      </p>
     </header>
-    <p id="toolDesc" class="tool-workbench-desc"></p>
-    <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
-    <div class="tool-workbench-stage">
-      <iframe id="toolFrame" class="tool-workbench-frame" title="在线工具"></iframe>
-    </div>
-    <footer class="tool-workbench-foot">
-      <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
-    </footer>
+
+    <section class="tool-workbench" id="toolWorkbench" aria-label="在线文本 Diff 对比工具工作台">
+      <header class="tool-workbench-bar">
+        <div class="tool-workbench-leading">
+          <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
+          <div class="tool-workbench-identity">
+            <p id="toolTitle" class="tool-workbench-title">文本 Diff</p>
+            <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
+          </div>
+        </div>
+        <div class="tool-workbench-actions">
+          <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
+          <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
+        </div>
+      </header>
+      <p id="toolDesc" class="tool-workbench-desc">左右对照与 Unified Diff，本地处理。</p>
+      <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div class="tool-workbench-stage">
+        <iframe id="toolFrame" class="tool-workbench-frame" title="在线文本 Diff 对比工具"></iframe>
+      </div>
+      <footer class="tool-workbench-foot">
+        <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
+      </footer>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="diff-guide-title">
+      <p class="tool-seo-section-label">使用步骤</p>
+      <h2 id="diff-guide-title">怎么用这个工具</h2>
+      <ol class="tool-seo-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>粘贴左右文本</h3>
+            <p>左侧通常放旧内容，右侧放新内容。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>查看高亮差异</h3>
+            <p>浏览增删行高亮，并参考变更统计。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>复制 Unified Diff</h3>
+            <p>需要时导出标准 unified 格式，用于评审或归档。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tool-seo-section tool-seo-faq" aria-labelledby="diff-faq-title">
+      <p class="tool-seo-section-label">FAQ</p>
+      <h2 id="diff-faq-title">常见问题</h2>
+      <details open>
+        <summary>文本会上传吗？</summary>
+        <p>不会。对比与导出都在当前浏览器完成。</p>
+      </details>
+      <details>
+        <summary>是字符级还是行级 Diff？</summary>
+        <p>当前实现按行对比并高亮增删行，同时输出 Unified Diff。</p>
+      </details>
+      <details>
+        <summary>能对比 JSON 结构吗？</summary>
+        <p>可以把 JSON 当文本对比；若需要结构感知的 JSON Diff，请使用 JSON 工作台的「对比」模式。</p>
+      </details>
+      <details>
+        <summary>导出的 Unified Diff 怎么用？</summary>
+        <p>是常见 --- / +++ / @@ 形式的补丁文本，便于粘贴到代码评审或工单里说明变更。</p>
+      </details>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="diff-related-title">
+      <p class="tool-seo-section-label">相关工具</p>
+      <h2 id="diff-related-title">接下来可能用到</h2>
+      <div class="tool-seo-related">
+        <a href="../json/"><strong>JSON 工作台</strong><span>结构感知的 JSON 对比模式</span></a>
+        <a href="../regex/"><strong>正则测试</strong><span>先抽取再对比关键片段</span></a>
+        <a href="../sql-formatter/"><strong>SQL 格式化</strong><span>先美化 SQL 再 Diff</span></a>
+      </div>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="diff-blog-title">
+      <p class="tool-seo-section-label">相关文章 / 作者博客</p>
+      <h2 id="diff-blog-title">作者博客</h2>
+      <div class="tool-seo-related tool-seo-blog">
+        <a href="https://juejin.cn/user/1767670425871703" target="_blank" rel="noopener noreferrer"><strong>掘金</strong><span>作者在掘金的公开主页与技术文章</span></a>
+        <a href="https://blog.csdn.net/syk123839070" target="_blank" rel="noopener noreferrer"><strong>CSDN 博客</strong><span>作者在 CSDN 的公开主页与原创文章</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -82,10 +224,11 @@
       <div class="footer-links">
         <a href="../../index.html">首页</a>
         <span class="footer-divider">|</span>
+        <a href="https://koen.songyuankun.top" target="_blank" rel="noopener noreferrer">个人页</a>
         <span class="footer-divider">|</span>
         <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="footer-copyright">Made with code by Koen · 数据来源于公开信息整理</p>
+      <p class="footer-copyright">Made with code by Koen · 数据仅在本地处理</p>
     </div>
   </footer>
 
@@ -96,4 +239,3 @@
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
-
