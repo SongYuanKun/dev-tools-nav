@@ -15,22 +15,80 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="任我坤（Koen）" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="description" content="免费在线生成与解析 Cron 表达式，支持 Linux 五段与 Quartz 六段、常用预设、中文语义说明、未来执行时间预览与部署片段，适用于 crontab 与定时任务配置。" />
+  <meta name="description" content="免费在线 Cron 生成与解析：支持 Linux 五段与 Quartz 六段、中文说明、下次执行预览，以及 Kubernetes / GitHub Actions / Spring 片段，浏览器本地处理。" />
+  <meta name="keywords" content="Cron生成器,crontab,Quartz,Kubernetes CronJob,GitHub Actions,定时任务" />
   <meta property="og:title" content="在线 Cron 表达式生成器 - 定时任务表达式工具 | Koen的工具箱" />
-  <meta property="og:description" content="可视化生成 Cron 表达式，中文说明与执行时间预览，支持解析粘贴与部署片段。" />
+  <meta property="og:description" content="Linux 五段 / Quartz 六段 Cron 可视化生成，含执行预览与部署片段。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.songyuankun.top/tools/cron/" />
   <meta property="og:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="在线 Cron 表达式生成器 | Koen的工具箱" />
-  <meta name="twitter:description" content="可视化生成 Cron 表达式，中文说明与执行时间预览。" />
+  <meta name="twitter:description" content="生成与解析 Cron，本地预览下次执行时间。" />
   <meta name="twitter:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <link rel="canonical" href="https://tools.songyuankun.top/tools/cron/" />
+  <link rel="me" href="https://github.com/SongYuanKun" />
   <title>在线 Cron 表达式生成器 - 定时任务表达式工具 | Koen的工具箱</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../../css/tools.css?v=__ASSET_VERSION__" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "在线 Cron 表达式生成器",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "inLanguage": "zh-CN",
+    "description": "在浏览器中可视化生成或解析 Linux 五段 / Quartz 六段 Cron，查看中文说明与下次执行时间，并复制 K8s、GitHub Actions、Spring 片段。",
+    "url": "https://tools.songyuankun.top/tools/cron/",
+    "author": { "@type": "Person", "name": "任我坤（Koen）", "url": "https://github.com/SongYuanKun" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "表达式会上传吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。生成、解析与执行预览都在当前浏览器完成。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "五段和六段有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Linux crontab 常见为「分 时 日 月 周」五段；Quartz / Spring 常见为带秒的六段，且日/周可用 ?。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "下次执行时间按哪个时区？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "按浏览器本地时区估算接下来若干次触发时间，便于人工核对。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "能直接改集群里的定时任务吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不能。工具只生成文本片段，需要你自行粘贴到 crontab、清单或工作流文件。"
+        }
+      }
+    ]
+  }
+  </script>
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
@@ -44,34 +102,118 @@
         </a>
         <div class="nav-links">
           <a href="../../index.html" class="nav-link">首页</a>
+          <a href="../" class="nav-link">工具</a>
         </div>
         <button id="themeToggle" class="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
       </div>
     </nav>
   </header>
 
-  <main class="tool-workbench" id="toolWorkbench">
-    <header class="tool-workbench-bar">
-      <div class="tool-workbench-leading">
-        <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
-        <div class="tool-workbench-identity">
-          <h1 id="toolTitle" class="tool-workbench-title">加载中…</h1>
-          <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
-        </div>
-      </div>
-      <div class="tool-workbench-actions">
-        <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
-        <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
-      </div>
+  <main class="tool-seo-landing">
+    <header class="tool-seo-hero">
+      <p class="tool-seo-kicker">本机工具 · 定时任务</p>
+      <h1>在线 Cron 表达式生成器</h1>
+      <p class="tool-seo-lead">
+        用字段选择器或直接粘贴表达式，生成适用于 Linux crontab、Kubernetes CronJob、GitHub Actions 与 Spring @Scheduled 的 Cron。支持五段（分时日月周）与 Quartz 六段（含秒），并给出中文语义说明与本地时区下的下次执行预览。
+      </p>
+      <p class="tool-seo-actions">
+        <a href="#toolWorkbench">立即使用工具</a>
+        <a href="../">返回工具中心</a>
+        <a href="../../index.html">回到首页</a>
+      </p>
     </header>
-    <p id="toolDesc" class="tool-workbench-desc"></p>
-    <div id="toolError" class="tools-empty" role="status" aria-live="polite" hidden>加载失败，可尝试在新标签页打开。</div>
-    <div class="tool-workbench-stage">
-      <iframe id="toolFrame" class="tool-workbench-frame" title="在线工具" width="100%" height="560"></iframe>
-    </div>
-    <footer class="tool-workbench-foot">
-      <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
-    </footer>
+
+    <section class="tool-workbench" id="toolWorkbench" aria-label="在线 Cron 表达式生成器工作台">
+      <header class="tool-workbench-bar">
+        <div class="tool-workbench-leading">
+          <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
+          <div class="tool-workbench-identity">
+            <p id="toolTitle" class="tool-workbench-title">Cron 生成器</p>
+            <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
+          </div>
+        </div>
+        <div class="tool-workbench-actions">
+          <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
+          <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
+        </div>
+      </header>
+      <p id="toolDesc" class="tool-workbench-desc">五段 / 六段 Cron，本地预览。</p>
+      <div id="toolError" class="tools-empty" role="status" aria-live="polite" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div class="tool-workbench-stage">
+        <iframe id="toolFrame" class="tool-workbench-frame" title="在线 Cron 表达式生成器"></iframe>
+      </div>
+      <footer class="tool-workbench-foot">
+        <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
+      </footer>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="cron-guide-title">
+      <p class="tool-seo-section-label">使用步骤</p>
+      <h2 id="cron-guide-title">怎么用这个工具</h2>
+      <ol class="tool-seo-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>选择 Linux 或 Quartz</h3>
+            <p>五段适合 crontab / Actions；六段适合 Quartz / Spring。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>组合字段或粘贴表达式</h3>
+            <p>用可视化字段生成，也可粘贴已有表达式做解析。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>预览并复制片段</h3>
+            <p>确认中文说明与下次触发时间后，复制 K8s / Actions / Spring 片段。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tool-seo-section tool-seo-faq" aria-labelledby="cron-faq-title">
+      <p class="tool-seo-section-label">FAQ</p>
+      <h2 id="cron-faq-title">常见问题</h2>
+      <details open>
+        <summary>表达式会上传吗？</summary>
+        <p>不会。生成、解析与执行预览都在当前浏览器完成。</p>
+      </details>
+      <details>
+        <summary>五段和六段有什么区别？</summary>
+        <p>Linux crontab 常见为「分 时 日 月 周」五段；Quartz / Spring 常见为带秒的六段，且日/周可用 ?。</p>
+      </details>
+      <details>
+        <summary>下次执行时间按哪个时区？</summary>
+        <p>按浏览器本地时区估算接下来若干次触发时间，便于人工核对。</p>
+      </details>
+      <details>
+        <summary>能直接改集群里的定时任务吗？</summary>
+        <p>不能。工具只生成文本片段，需要你自行粘贴到 crontab、清单或工作流文件。</p>
+      </details>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="cron-related-title">
+      <p class="tool-seo-section-label">相关工具</p>
+      <h2 id="cron-related-title">接下来可能用到</h2>
+      <div class="tool-seo-related">
+        <a href="../timestamp/"><strong>时间戳转换</strong><span>核对执行时间对应的 Unix 时间</span></a>
+        <a href="../regex/"><strong>正则测试</strong><span>从日志抽取 cron 相关字段</span></a>
+        <a href="../json/"><strong>JSON 工作台</strong><span>编辑 K8s / Actions 配置片段</span></a>
+      </div>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="cron-blog-title">
+      <p class="tool-seo-section-label">相关文章 / 作者博客</p>
+      <h2 id="cron-blog-title">作者博客</h2>
+      <div class="tool-seo-related tool-seo-blog">
+        <a href="https://juejin.cn/user/1767670425871703" target="_blank" rel="noopener noreferrer"><strong>掘金</strong><span>作者在掘金的公开主页与技术文章</span></a>
+        <a href="https://blog.csdn.net/syk123839070" target="_blank" rel="noopener noreferrer"><strong>CSDN 博客</strong><span>作者在 CSDN 的公开主页与原创文章</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -83,10 +225,11 @@
       <div class="footer-links">
         <a href="../../index.html">首页</a>
         <span class="footer-divider">|</span>
+        <a href="https://koen.songyuankun.top" target="_blank" rel="noopener noreferrer">个人页</a>
         <span class="footer-divider">|</span>
         <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="footer-copyright">Made with code by Koen · 数据来源于公开信息整理</p>
+      <p class="footer-copyright">Made with code by Koen · 数据仅在本地处理</p>
     </div>
   </footer>
 
@@ -97,4 +240,3 @@
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
-
