@@ -30,7 +30,8 @@
   transition: transform 220ms ease;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   transform: translateY(0);
 }
 
@@ -218,17 +219,17 @@
 }
 
 .tool-btn-primary {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #fff;
+  background: var(--color-primary-fill);
+  border-color: var(--color-primary-fill);
+  color: var(--text-on-primary);
   font-weight: 600;
 }
 
 .tool-btn-primary:hover {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
-  color: #fff;
-  box-shadow: 0 4px 12px rgb(var(--signal) / 0.35);
+  background: var(--color-primary-fill-hover);
+  border-color: var(--color-primary-fill-hover);
+  color: var(--text-on-primary);
+  box-shadow: 0 4px 12px rgb(var(--signal-ink) / 0.35);
 }
 
 .tool-btn-danger {
@@ -1644,9 +1645,11 @@
 .tool-workbench-frame {
   display: block;
   width: 100%;
-  min-height: 480px;
+  min-height: 560px;
+  height: 560px;
   border: 0;
   background: transparent;
+  /* 初始高度占位降低壳层 CLS；tools-shell.js 加载后按内容增高 */
 }
 
 .tool-workbench-foot {

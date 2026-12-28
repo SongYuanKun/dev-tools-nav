@@ -32,12 +32,15 @@
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" /></noscript>
   <link rel="stylesheet" href="../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../css/tools.css?v=__ASSET_VERSION__" />
   <script defer src="../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body class="site-v2">
+  <a class="skip-link" href="#main">跳到主要内容</a>
   <header>
     <nav class="navbar" role="navigation" aria-label="主导航">
       <div class="navbar-inner">
@@ -108,10 +111,10 @@
     </div>
   </footer>
 
-  <script src="../data/tools.js?v=__ASSET_VERSION__"></script>
-  <script src="../js/theme-mini.js?v=__ASSET_VERSION__"></script>
-  <script src="../js/tools-prefs.js?v=__ASSET_VERSION__"></script>
-  <script src="../js/tools-hub.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../data/tools.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../js/theme-mini.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../js/tools-prefs.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../js/tools-hub.js?v=__ASSET_VERSION__"></script>
   <script defer src="../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>

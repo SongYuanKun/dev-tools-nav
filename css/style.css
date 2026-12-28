@@ -9,7 +9,9 @@
   --ink: 242 240 236;
   --muted: 154 150 144;
   --line: 42 40 37;
+  /* 品牌珊瑚：描边 / LED / 图标；实心按钮用 --signal-ink 保证白字 WCAG AA */
   --signal: 255 92 69;
+  --signal-ink: 199 59 40;
   --shadow: 0 0 0;
   --shadow-alpha: 0.45;
   color-scheme: dark;
@@ -38,6 +40,9 @@
 
   /* 兼容旧变量名 → 映射到信号台 */
   --color-primary: rgb(var(--signal));
+  --color-primary-fill: rgb(var(--signal-ink));
+  --color-primary-fill-hover: rgb(184 52 36);
+  /* 文本/描边悬停色：保持亮珊瑚，确保暗底对比度 */
   --color-primary-hover: rgb(235 75 55);
   --color-primary-light: rgb(var(--signal) / 0.16);
   --bg-page: rgb(var(--bg));
@@ -45,7 +50,7 @@
   --bg-nav: rgb(var(--surface) / 0.72);
   --bg-tag: rgb(var(--raised));
   --bg-input: rgb(var(--surface));
-  --bg-category-active: rgb(var(--signal));
+  --bg-category-active: rgb(var(--signal-ink));
   --bg-category: rgb(var(--raised));
   --text-primary: rgb(var(--ink));
   --text-secondary: rgb(var(--muted));
@@ -75,6 +80,8 @@
   --v2-border: rgb(var(--line) / 0.9);
   --v2-border-strong: rgb(var(--ink) / 0.16);
   --v2-accent: rgb(var(--signal));
+  --v2-accent-fill: rgb(var(--signal-ink));
+  --v2-accent-fill-hover: rgb(184 52 36);
   --v2-accent-hover: rgb(235 75 55);
   --v2-blue: rgb(var(--signal));
   --v2-cyan: rgb(var(--signal));
@@ -92,12 +99,18 @@
   --muted: 107 107 107;
   --line: 230 228 224;
   --signal: 255 92 69;
+  --signal-ink: 199 59 40;
   --shadow: 40 32 24;
   --shadow-alpha: 0.1;
   color-scheme: light;
 
+  --color-primary-fill: rgb(var(--signal-ink));
+  --color-primary-fill-hover: rgb(184 52 36);
   --color-primary-hover: rgb(230 70 52);
   --color-primary-light: rgb(var(--signal) / 0.12);
+  --v2-accent-fill: rgb(var(--signal-ink));
+  --v2-accent-fill-hover: rgb(184 52 36);
+  --v2-accent-hover: rgb(230 70 52);
   --badge-info-text: rgb(var(--muted));
   --badge-info-bg: rgb(var(--ink) / 0.05);
   --nav-hover-bg: rgb(var(--ink) / 0.05);
@@ -112,12 +125,18 @@
   --muted: 154 150 144;
   --line: 42 40 37;
   --signal: 255 92 69;
+  --signal-ink: 199 59 40;
   --shadow: 0 0 0;
   --shadow-alpha: 0.45;
   color-scheme: dark;
 
+  --color-primary-fill: rgb(var(--signal-ink));
+  --color-primary-fill-hover: rgb(184 52 36);
   --color-primary-hover: rgb(235 75 55);
   --color-primary-light: rgb(var(--signal) / 0.16);
+  --v2-accent-fill: rgb(var(--signal-ink));
+  --v2-accent-fill-hover: rgb(184 52 36);
+  --v2-accent-hover: rgb(235 75 55);
 }
 
 /* ============================================================
@@ -151,6 +170,51 @@ body {
   outline: 2px solid rgb(var(--ink));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgb(var(--signal) / 0.28);
+}
+
+/* 跳到正文：键盘用户首个 Tab 可见 */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-full);
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--line));
+  color: rgb(var(--ink));
+  box-shadow: var(--shadow-card);
+  transform: translateY(-160%);
+  transition: transform 220ms ease;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(var(--signal) / 0.28);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.footer-jetbrains img,
+img.footer-badge {
+  width: 286px;
+  height: 24px;
+  max-width: 100%;
 }
 
 a {
@@ -510,10 +574,10 @@ kbd {
 }
 
 .category-btn.active {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  background: var(--color-primary-fill);
+  border-color: var(--color-primary-fill);
   color: var(--text-on-primary);
-  box-shadow: 0 2px 8px rgb(var(--signal) / 0.35);
+  box-shadow: 0 2px 8px rgb(var(--signal-ink) / 0.35);
 }
 
 /* ============================================================
@@ -2987,12 +3051,12 @@ body.site-v2:not(.redesign-v2):not(.signal-desk) {
 
 .v2-btn-primary,
 .v2-contact-links a:first-child {
-  color: #fff;
-  background: var(--v2-accent);
+  color: var(--text-on-primary);
+  background: var(--v2-accent-fill);
 }
 
 .v2-btn-primary:hover,
-.v2-contact-links a:first-child:hover { background: var(--v2-accent-hover); }
+.v2-contact-links a:first-child:hover { background: var(--v2-accent-fill-hover); }
 
 .v2-btn-ghost,
 .v2-contact-links a:not(:first-child),

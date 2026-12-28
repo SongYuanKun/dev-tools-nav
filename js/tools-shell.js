@@ -49,6 +49,13 @@
     var legacyLink = document.getElementById("legacyLink");
     var frame = document.getElementById("toolFrame");
     var errorEl = document.getElementById("toolError");
+    if (errorEl && !errorEl.getAttribute("role")) {
+      errorEl.setAttribute("role", "status");
+      errorEl.setAttribute("aria-live", "polite");
+    }
+    if (frame) {
+      frame.style.minHeight = frame.style.minHeight || "560px";
+    }
 
     if (!tool) {
       document.title = "工具不存在 · Koen的工具箱";

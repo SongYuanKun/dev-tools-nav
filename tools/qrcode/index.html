@@ -92,11 +92,12 @@
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
+  <a class="skip-link" href="#toolWorkbench">跳到工具工作台</a>
   <header>
     <nav class="navbar" role="navigation" aria-label="主导航">
       <div class="navbar-inner">
         <a href="../../index.html" class="logo" aria-label="Koen的工具箱 首页">
-          <img src="../../assets/logo.svg" alt="K" class="logo-img" />
+          <img src="../../assets/logo.svg" alt="K" class="logo-img" width="28" height="28" decoding="async" />
           <span class="logo-text">Koen<span>'s</span> 工具箱</span>
         </a>
         <div class="nav-links">
@@ -137,7 +138,7 @@
         </div>
       </header>
       <p id="toolDesc" class="tool-workbench-desc">文本转 SVG 二维码，本地处理。</p>
-      <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div id="toolError" class="tools-empty" role="status" aria-live="polite" hidden>加载失败，可尝试在新标签页打开。</div>
       <div class="tool-workbench-stage">
         <iframe id="toolFrame" class="tool-workbench-frame" title="在线二维码生成器"></iframe>
       </div>
@@ -218,7 +219,7 @@
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-brand">
-        <img src="../../assets/logo.svg" alt="K" class="footer-logo" />
+        <img src="../../assets/logo.svg" alt="K" class="footer-logo" width="28" height="28" loading="lazy" decoding="async" />
         <span class="footer-brand-name">Koen's 工具箱</span>
       </div>
       <div class="footer-links">
@@ -232,10 +233,10 @@
     </div>
   </footer>
 
-  <script src="../../data/tools.js?v=__ASSET_VERSION__"></script>
-  <script src="../../js/theme-mini.js?v=__ASSET_VERSION__"></script>
-  <script src="../../js/tools-prefs.js?v=__ASSET_VERSION__"></script>
-  <script src="../../js/tools-shell.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../../data/tools.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../../js/theme-mini.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../../js/tools-prefs.js?v=__ASSET_VERSION__"></script>
+  <script defer src="../../js/tools-shell.js?v=__ASSET_VERSION__"></script>
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
