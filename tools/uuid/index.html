@@ -15,22 +15,80 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="任我坤（Koen）" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <meta name="description" content="免费在线 UUID 生成器，支持 UUID v4 与 v7，可批量生成、控制大小写与连字符格式，浏览器本地运行。" />
+  <meta name="description" content="免费在线 UUID / GUID 生成器：批量生成 UUID v4（随机）与 UUID v7（时间排序），支持大小写与连字符开关，浏览器本地运行。" />
+  <meta name="keywords" content="UUID生成器,GUID,UUID v4,UUID v7,在线UUID" />
   <meta property="og:title" content="在线 UUID 生成器 - UUID v4 / v7 | Koen的工具箱" />
-  <meta property="og:description" content="批量生成 UUID v4 或 v7，支持大小写与无连字符格式，本地运行。" />
+  <meta property="og:description" content="批量生成 UUID v4 / v7，可切换大小写与连字符，本地处理。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.songyuankun.top/tools/uuid/" />
   <meta property="og:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="在线 UUID 生成器 | Koen的工具箱" />
-  <meta name="twitter:description" content="批量生成 UUID v4 / v7。" />
+  <meta name="twitter:description" content="UUID v4 / v7 批量生成，本地运行。" />
   <meta name="twitter:image" content="https://tools.songyuankun.top/assets/avatar.jpg" />
   <link rel="canonical" href="https://tools.songyuankun.top/tools/uuid/" />
+  <link rel="me" href="https://github.com/SongYuanKun" />
   <title>在线 UUID 生成器 - UUID v4 / v7 | Koen的工具箱</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../css/style.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="../../css/tools.css?v=__ASSET_VERSION__" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "在线 UUID 生成器",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "inLanguage": "zh-CN",
+    "description": "在浏览器中批量生成 UUID v4 或 RFC 9562 UUID v7，支持大写与去连字符格式，一键复制列表。",
+    "url": "https://tools.songyuankun.top/tools/uuid/",
+    "author": { "@type": "Person", "name": "任我坤（Koen）", "url": "https://github.com/SongYuanKun" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "生成的 UUID 会上传吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。生成与格式化都在当前浏览器完成，不会发往服务端。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "v4 和 v7 有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "v4 几乎全是随机位；v7 按 RFC 9562 把 Unix 毫秒时间写入前缀，更适合需要大致时间序的主键。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "随机性是否可靠？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "优先使用 crypto.randomUUID / getRandomValues；在不支持时才回退到手写构造。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "能去掉连字符或改成大写吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。页面提供大写与连字符开关，适合不同语言库或存储格式。"
+        }
+      }
+    ]
+  }
+  </script>
   <script defer src="../../js/base.js?v=__ASSET_VERSION__"></script>
 </head>
 <body>
@@ -43,34 +101,118 @@
         </a>
         <div class="nav-links">
           <a href="../../index.html" class="nav-link">首页</a>
+          <a href="../" class="nav-link">工具</a>
         </div>
         <button id="themeToggle" class="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">🌙</button>
       </div>
     </nav>
   </header>
 
-  <main class="tool-workbench" id="toolWorkbench">
-    <header class="tool-workbench-bar">
-      <div class="tool-workbench-leading">
-        <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
-        <div class="tool-workbench-identity">
-          <h1 id="toolTitle" class="tool-workbench-title">加载中…</h1>
-          <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
-        </div>
-      </div>
-      <div class="tool-workbench-actions">
-        <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
-        <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
-      </div>
+  <main class="tool-seo-landing">
+    <header class="tool-seo-hero">
+      <p class="tool-seo-kicker">本机工具 · 标识符</p>
+      <h1>在线 UUID 生成器</h1>
+      <p class="tool-seo-lead">
+        按需批量生成 UUID（GUID）。默认 UUID v4 适合随机主键；UUID v7 把时间戳编进标识，便于按时间排序。可切换大写、去掉连字符，并一键复制整份列表。随机源优先使用浏览器 Web Crypto，数据不出本机。
+      </p>
+      <p class="tool-seo-actions">
+        <a href="#toolWorkbench">立即使用工具</a>
+        <a href="../">返回工具中心</a>
+        <a href="../../index.html">回到首页</a>
+      </p>
     </header>
-    <p id="toolDesc" class="tool-workbench-desc"></p>
-    <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
-    <div class="tool-workbench-stage">
-      <iframe id="toolFrame" class="tool-workbench-frame" title="在线工具"></iframe>
-    </div>
-    <footer class="tool-workbench-foot">
-      <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
-    </footer>
+
+    <section class="tool-workbench" id="toolWorkbench" aria-label="在线 UUID 生成器工作台">
+      <header class="tool-workbench-bar">
+        <div class="tool-workbench-leading">
+          <a class="tool-workbench-back" href="../" aria-label="返回在线工具">← 工具</a>
+          <div class="tool-workbench-identity">
+            <p id="toolTitle" class="tool-workbench-title">UUID 生成器</p>
+            <div id="toolTags" class="tool-workbench-tags" aria-label="标签"></div>
+          </div>
+        </div>
+        <div class="tool-workbench-actions">
+          <button id="favBtn" type="button" class="tool-workbench-icon-btn" aria-label="收藏" title="收藏">☆</button>
+          <a id="legacyLink" class="tool-workbench-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开" title="在新标签页打开">↗</a>
+        </div>
+      </header>
+      <p id="toolDesc" class="tool-workbench-desc">批量生成 UUID v4 / v7，本地处理。</p>
+      <div id="toolError" class="tools-empty" hidden>加载失败，可尝试在新标签页打开。</div>
+      <div class="tool-workbench-stage">
+        <iframe id="toolFrame" class="tool-workbench-frame" title="在线 UUID 生成器"></iframe>
+      </div>
+      <footer class="tool-workbench-foot">
+        <span class="tool-workbench-privacy">数据仅在浏览器本地处理，不会上传</span>
+      </footer>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="uuid-guide-title">
+      <p class="tool-seo-section-label">使用步骤</p>
+      <h2 id="uuid-guide-title">怎么用这个工具</h2>
+      <ol class="tool-seo-steps">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>选择版本与数量</h3>
+            <p>在 UUID v4（随机）与 UUID v7（时间排序）之间切换，并设置生成条数。</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>调整格式</h3>
+            <p>按需要开启大写，或去掉连字符以适配部分系统字段。</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>复制结果</h3>
+            <p>生成后一键复制全部 UUID 列表，粘贴到代码、配置或数据库脚本。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="tool-seo-section tool-seo-faq" aria-labelledby="uuid-faq-title">
+      <p class="tool-seo-section-label">FAQ</p>
+      <h2 id="uuid-faq-title">常见问题</h2>
+      <details open>
+        <summary>生成的 UUID 会上传吗？</summary>
+        <p>不会。生成与格式化都在当前浏览器完成，不会发往服务端。</p>
+      </details>
+      <details>
+        <summary>v4 和 v7 有什么区别？</summary>
+        <p>v4 几乎全是随机位；v7 按 RFC 9562 把 Unix 毫秒时间写入前缀，更适合需要大致时间序的主键。</p>
+      </details>
+      <details>
+        <summary>随机性是否可靠？</summary>
+        <p>优先使用 crypto.randomUUID / getRandomValues；在不支持时才回退到手写构造。</p>
+      </details>
+      <details>
+        <summary>能去掉连字符或改成大写吗？</summary>
+        <p>可以。页面提供大写与连字符开关，适合不同语言库或存储格式。</p>
+      </details>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="uuid-related-title">
+      <p class="tool-seo-section-label">相关工具</p>
+      <h2 id="uuid-related-title">接下来可能用到</h2>
+      <div class="tool-seo-related">
+        <a href="../hash/"><strong>哈希生成器</strong><span>需要摘要而不是随机 ID 时用哈希</span></a>
+        <a href="../jwt/"><strong>JWT 解码</strong><span>查看 Token 里的 jti 等标识声明</span></a>
+        <a href="../json/"><strong>JSON 工作台</strong><span>把 UUID 填进接口样例 JSON</span></a>
+      </div>
+    </section>
+
+    <section class="tool-seo-section" aria-labelledby="uuid-blog-title">
+      <p class="tool-seo-section-label">相关文章 / 作者博客</p>
+      <h2 id="uuid-blog-title">作者博客</h2>
+      <div class="tool-seo-related tool-seo-blog">
+        <a href="https://juejin.cn/user/1767670425871703" target="_blank" rel="noopener noreferrer"><strong>掘金</strong><span>作者在掘金的公开主页与技术文章</span></a>
+        <a href="https://blog.csdn.net/syk123839070" target="_blank" rel="noopener noreferrer"><strong>CSDN 博客</strong><span>作者在 CSDN 的公开主页与原创文章</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -82,10 +224,11 @@
       <div class="footer-links">
         <a href="../../index.html">首页</a>
         <span class="footer-divider">|</span>
+        <a href="https://koen.songyuankun.top" target="_blank" rel="noopener noreferrer">个人页</a>
         <span class="footer-divider">|</span>
         <a href="https://github.com/SongYuanKun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="footer-copyright">Made with code by Koen · 数据来源于公开信息整理</p>
+      <p class="footer-copyright">Made with code by Koen · 数据仅在本地处理</p>
     </div>
   </footer>
 
@@ -96,4 +239,3 @@
   <script defer src="../../js/footer.js?v=__ASSET_VERSION__"></script>
 </body>
 </html>
-
